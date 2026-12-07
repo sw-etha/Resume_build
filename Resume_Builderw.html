@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef0f3;--panel:#fff;--ink:#16202a;--mute:#5b6773;--line:#dfe3e8;--btn:#16202a;--btnink:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--panel:#182028;--ink:#e8edf2;--mute:#94a1ad;--line:#2a343e;--btn:#e8edf2;--btnink:#0f1418;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1418;--panel:#182028;--ink:#e8edf2;--mute:#94a1ad;--line:#2a343e;--btn:#e8edf2;--btnink:#0f1418;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar h1{font-size:16px;margin:0 8px 0 0;font-weight:600}
+.grp{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;padding:5px 11px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnink)}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.pri{background:var(--btn);color:var(--btnink);border:0;border-radius:6px;padding:7px 14px;cursor:pointer;font-weight:500}
+.ghost{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--mute)}
+.sp{margin-left:auto;display:flex;gap:8px}
+.tabs{display:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,400px) 1fr}
+.edit{overflow:auto;padding:14px;background:var(--panel);border-right:1px solid var(--line)}
+.prev{overflow:auto;padding:20px 16px}
+details{border-bottom:1px solid var(--line);padding:6px 0 12px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+.f{display:block;margin:8px 0 0;font-size:12px;color:var(--mute)}
+.f input,.f textarea{display:block;width:100%;margin-top:3px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);resize:vertical}
+.card{border:1px solid var(--line);border-radius:8px;padding:4px 10px 12px;margin:8px 0}
+.ch{display:flex;justify-content:space-between;align-items:center;padding-top:6px;font-weight:500}
+.lnk{background:none;border:0;color:#b42318;cursor:pointer;font-size:12px}
+.add{margin-top:8px;background:none;border:1px dashed var(--line);border-radius:6px;padding:7px 12px;width:100%;cursor:pointer;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.paper{width:794px;min-height:1123px;margin:0 auto;background:#fff;color:#1d2630;padding:52px 56px;font:13px/1.5 Inter,system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2),0 10px 30px rgba(0,0,0,.12)}
+.paper.serif{font-family:"Source Serif 4",Georgia,serif;font-size:13.5px}
+.paper h1{margin:0;font-size:32px;line-height:1.15;font-weight:700}
+.paper .ttl{margin:2px 0 8px;font-size:15px;color:var(--a);font-weight:500}
+.paper .ct{display:flex;flex-wrap:wrap;gap:2px 18px;color:#4a5662;font-size:12.5px}
+.paper h2{margin:20px 0 8px;font-size:13.5px;font-weight:600;color:var(--a)}
+.paper .row{display:flex;justify-content:space-between;gap:12px}
+.paper .row i{color:#5b6773;font-style:normal;white-space:nowrap}
+.paper .sub{color:#4a5662}
+.paper ul{margin:4px 0 0;padding-left:18px}
+.paper li{margin:2px 0}
+.paper .it{margin-bottom:10px;break-inside:avoid}
+.paper p{margin:0}
+.t-classic header{text-align:center;padding-bottom:6px}
+.t-classic .ct{justify-content:center}
+.t-classic h2{border-bottom:1.5px solid var(--a);padding-bottom:3px}
+.t-modern{border-top:12px solid var(--a);padding-top:40px}
+.t-modern h2{border-left:4px solid var(--a);padding-left:9px}
+@media (max-width:900px){
+ main{display:block;position:relative}
+ .edit,.prev{height:100%}
+ body:not(.show-prev) .prev{display:none}
+ body.show-prev .edit{display:none}
+ .tabs{display:flex;width:100%}
+ .tabs .seg{flex:1}.tabs .seg button{flex:1}
+}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{height:auto;background:#fff}
+ .bar,.edit,#toast{display:none!important}
+ main{display:block}.prev{padding:0;overflow:visible;display:block!important}
+ .paper{zoom:1!important;box-shadow:none;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+ <h1>Resume Builder</h1>
+ <div class="grp">Layout <div class="seg" id="c-t"><button data-set="t:classic">Classic</button><button data-set="t:modern">Modern</button></div></div>
+ <div class="grp">Font <div class="seg"><button data-set="f:sans">Sans</button><button data-set="f:serif">Serif</button></div></div>
+ <div class="grp">Accent <span id="sws"></span></div>
+ <div class="sp"><button class="ghost" id="reset">Reset</button><button class="pri" id="pdf">Save as PDF</button></div>
+ <div class="tabs"><div class="seg"><button data-tab="edit">Edit</button><button data-tab="prev">Preview</button></div></div>
+</div>
+<main>
+ <div class="edit" id="form"></div>
+ <div class="prev" id="prev"><div class="paper" id="paper"></div></div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='rb.pro.1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLORS=['#0f766e','#1d4ed8','#9f1239','#7c3aed','#334155'];
+const blank={exp:{role:'',org:'',dates:'',details:''},edu:{degree:'',school:'',dates:'',detail:''},prj:{name:'',link:'',details:''}};
+const sample=()=>({t:'classic',c:COLORS[0],f:'sans',
+ p:{name:'Priya Nair',title:'Software engineer',email:'priya.nair@example.com',phone:'+91 98765 43210',loc:'Bengaluru, India',link:'github.com/priyanair'},
+ sum:'Engineer with three years of experience building web applications and internal tools. Focused on clear interfaces, reliable code and work that people actually use.',
+ exp:[{role:'Software engineer',org:'Northwind Labs',dates:'2023 – Present',details:'Built a reporting dashboard used by 400+ staff, cutting manual spreadsheet work by half.\nMoved the billing service to a queue-based design, reducing failed payments by 30%.'},{role:'Intern',org:'Brightpath Systems',dates:'May – Jul 2022',details:'Wrote automated tests that raised coverage on the checkout flow from 41% to 78%.'}],
+ edu:[{degree:'B.Tech, Computer Science',school:'National Institute of Technology, Warangal',dates:'2019 – 2023',detail:'CGPA 8.9 / 10'}],
+ prj:[{name:'Campus carpool',link:'github.com/priyanair/carpool',details:'Web app that matches students for shared rides, with live seat availability.'}],
+ skills:'JavaScript, Python, React, SQL, Git, REST APIs'});
+let S=sample();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(sample(),JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)};
+
+const F=(path,label,val,rows)=>`<label class="f">${label}${rows?`<textarea rows="${rows}" data-p="${path}">${esc(val)}</textarea>`:`<input data-p="${path}" value="${esc(val)}">`}</label>`;
+const list=(k,title,one,fields)=>`<details open><summary>${title}</summary>${S[k].map((it,i)=>`<div class="card"><div class="ch"><span>${one} ${i+1}</span><button class="lnk" data-rm="${k}.${i}">Remove</button></div>${fields.map(([f,l,r])=>F(`${k}.${i}.${f}`,l,it[f],r)).join('')}</div>`).join('')}<button class="add" data-add="${k}">Add ${one.toLowerCase()}</button></details>`;
+function form(){$('#form').innerHTML=
+`<details open><summary>Basics</summary>${F('p.name','Full name',S.p.name)}${F('p.title','Job title',S.p.title)}${F('p.email','Email',S.p.email)}${F('p.phone','Phone',S.p.phone)}${F('p.loc','Location',S.p.loc)}${F('p.link','Website or profile',S.p.link)}</details>
+<details open><summary>Summary</summary>${F('sum','A short introduction',S.sum,4)}</details>`+
+list('exp','Experience','Role',[['role','Job title'],['org','Company'],['dates','Dates'],['details','Achievements (one per line)',4]])+
+list('edu','Education','Degree',[['degree','Degree or course'],['school','School'],['dates','Dates'],['detail','Grade or note']])+
+list('prj','Projects','Project',[['name','Project name'],['link','Link'],['details','What you built (one per line)',3]])+
+`<details open><summary>Skills</summary>${F('skills','Separate with commas',S.skills,3)}</details>`}
+
+const bullets=t=>{const l=String(t).split('\n').map(x=>x.trim()).filter(Boolean);return l.length?'<ul>'+l.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''};
+const sec=(t,b)=>b?`<section><h2>${t}</h2>${b}</section>`:'';
+const row=(a,b)=>`<div class="row"><b>${esc(a)}</b><i>${esc(b)}</i></div>`;
+function preview(){
+ const p=S.p,el=$('#paper');
+ el.className='paper t-'+S.t+(S.f==='serif'?' serif':'');el.style.setProperty('--a',S.c);
+ const ct=[p.email,p.phone,p.loc,p.link].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+ el.innerHTML=`<header><h1>${esc(p.name)}</h1><p class="ttl">${esc(p.title)}</p><div class="ct">${ct}</div></header>`+
+ sec('Summary',S.sum.trim()?`<p>${esc(S.sum)}</p>`:'')+
+ sec('Experience',S.exp.map(x=>`<div class="it">${row(x.role,x.dates)}<div class="sub">${esc(x.org)}</div>${bullets(x.details)}</div>`).join(''))+
+ sec('Projects',S.prj.map(x=>`<div class="it">${row(x.name,x.link)}${bullets(x.details)}</div>`).join(''))+
+ sec('Education',S.edu.map(x=>`<div class="it">${row(x.degree,x.dates)}<div class="sub">${esc(x.school)}</div>${x.detail?`<div>${esc(x.detail)}</div>`:''}</div>`).join(''))+
+ sec('Skills',S.skills.trim()?`<p>${esc(S.skills)}</p>`:'');
+ fit();
+}
+function fit(){const w=$('#prev').clientWidth-32;$('#paper').style.zoom=w>0?Math.min(1,w/794):1}
+function controls(){
+ document.querySelectorAll('[data-set]').forEach(b=>{const[k,v]=b.dataset.set.split(':');b.setAttribute('aria-pressed',S[k]===v)});
+ $('#sws').innerHTML=COLORS.map(c=>`<button class="sw" style="background:${c}" aria-label="Accent ${c}" aria-pressed="${S.c===c}" data-c="${c}"></button>`).join(' ');
+}
+function setPath(p,v){const a=p.split('.');let o=S;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+document.addEventListener('input',e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p)return;setPath(p,e.target.value);preview();save()});
+let armed=false;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.set){const[k,v]=d.set.split(':');S[k]=v;controls();preview();save()}
+ else if(d.c){S.c=d.c;controls();preview();save()}
+ else if(d.add){S[d.add].push(Object.assign({},blank[d.add]));form();preview();save()}
+ else if(d.rm){const[k,i]=d.rm.split('.');S[k].splice(+i,1);form();preview();save()}
+ else if(d.tab){document.body.classList.toggle('show-prev',d.tab==='prev');fit();tabs()}
+ else if(b.id==='pdf')toast('Use Export → PDF at the top of this page to save your resume.');
+ else if(b.id==='reset'){if(!armed){armed=true;toast('Select Reset again to confirm. Your edits will be lost.');setTimeout(()=>armed=false,4000)}else{armed=false;S=sample();form();controls();preview();save();toast('Resume reset to the sample.')}}
+});
+function tabs(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tab==='prev')===document.body.classList.contains('show-prev')))}
+window.addEventListener('resize',fit);
+form();controls();preview();tabs();
+</script>
+</body>
+</html>
