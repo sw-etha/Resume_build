@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>ResumeCraft | Resume & Career Toolkit</title>
+<style>
+:root{--navy:#10243a;--blue:#2563eb;--teal:#0f766e;--bg:#f3f6fa;--panel:#fff;--ink:#172536;--muted:#64748b;--line:#e2e8f0;--soft:#eff6ff;--danger:#b42318;--good:#087443}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:white;padding:14px 24px;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:5;box-shadow:0 4px 16px #10243a22}.brand{font-weight:800;font-size:18px;letter-spacing:-.4px}.brand span{color:#5eead4}.nav{display:flex;gap:7px;margin-left:22px}.nav button{border:0;background:transparent;color:#cbd5e1;padding:8px 12px;border-radius:8px}.nav button.active,.nav button:hover{background:#ffffff18;color:white}.topright{margin-left:auto;display:flex;gap:8px}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:8px;font-weight:650}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.dark{background:#1e3a56;color:white;border-color:#36516b}.btn.small{padding:6px 10px;font-size:12px}.wrap{max-width:1500px;margin:0 auto;padding:22px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:20px}.intro h1{margin:0;font-size:25px;letter-spacing:-.7px}.intro p{margin:5px 0 0;color:var(--muted)}.badge{background:#dcfce7;color:#166534;padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}.workspace{display:grid;grid-template-columns:minmax(320px,430px) minmax(500px,1fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #0f172a08}.editor{padding:16px;max-height:calc(100vh - 170px);overflow:auto}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.panelhead h2{font-size:15px;margin:0}.hint{font-size:12px;color:var(--muted)}details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:750;cursor:pointer;list-style:none;display:flex;justify-content:space-between}summary:after{content:"＋";color:var(--muted)}details[open]>summary:after{content:"−"}.field{display:block;margin:10px 0 0;font-size:12px;color:#475569;font-weight:650}.field input,.field textarea,.field select{display:block;width:100%;margin-top:4px;border:1px solid #d7e0ea;border-radius:7px;padding:9px 10px;background:#fbfdff;color:var(--ink);outline:none}.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb15}.field textarea{min-height:76px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border:1px solid var(--line);border-radius:9px;padding:10px;margin:10px 0;background:#fcfdff}.itemtop{display:flex;justify-content:space-between;align-items:center;font-weight:700}.remove{border:0;background:none;color:var(--danger);font-size:12px}.add{width:100%;border:1px dashed #aab8c8;background:#f8fafc;padding:9px;border-radius:8px;color:#475569;margin-top:8px;font-weight:650}.previewpanel{padding:16px;position:sticky;top:84px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar label{font-size:12px;color:var(--muted)}.toolbar select{border:1px solid var(--line);border-radius:7px;padding:7px;background:white}.paperstage{background:#e8edf3;padding:20px;overflow:auto;border-radius:9px;min-height:650px}.paper{width:794px;min-height:1123px;margin:0 auto;background:#fff;color:#1e293b;padding:54px 58px;box-shadow:0 4px 22px #0f172a20;font:13px/1.5 Arial,sans-serif;transform-origin:top center}.paper h1{font-size:29px;line-height:1.1;margin:0;color:#10243a}.paper .headline{font-size:14px;color:var(--accent);font-weight:700;margin:6px 0}.contact{display:flex;gap:5px 14px;flex-wrap:wrap;color:#526174;font-size:11px;padding-bottom:13px;border-bottom:1px solid #dbe3ec}.paper h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);border-bottom:1px solid #dbe3ec;padding-bottom:4px;margin:17px 0 8px}.paper p{margin:4px 0}.entry{margin:8px 0 11px;break-inside:avoid}.entryhead{display:flex;justify-content:space-between;gap:12px;font-weight:700}.entryhead span:last-child{white-space:nowrap;color:#526174;font-weight:400}.org{color:#526174;font-size:12px}.paper ul{margin:4px 0;padding-left:18px}.paper li{margin:2px 0}.skillsline{line-height:1.8}.paper.modern{border-top:12px solid var(--accent);padding-top:43px}.paper.modern h2{border:0;border-left:4px solid var(--accent);padding-left:9px}.paper.minimal{padding:48px 65px}.paper.minimal h1{font-size:26px}.paper.data h1{color:var(--accent)}.paper.data .contact{border-bottom:2px solid var(--accent)}.toolview{display:none}.toolview.active{display:block}.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.toolcard{padding:18px}.toolcard h2{margin:0 0 5px;font-size:17px}.toolcard p{color:var(--muted);margin:0 0 14px}.toolcard textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}.result{margin-top:14px;border:1px solid var(--line);border-radius:9px;padding:14px;background:#fbfdff}.score{font-size:32px;font-weight:800;letter-spacing:-1px}.meter{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:9px 0}.meter span{display:block;height:100%;background:var(--teal);width:0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.chip{font-size:12px;padding:5px 8px;border-radius:99px;background:#dcfce7;color:#166534}.chip.miss{background:#fee2e2;color:#991b1b}.notice{font-size:12px;color:var(--muted);margin-top:10px}.suggestions{display:grid;gap:8px;margin-top:12px}.suggestion{padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}.suggestion button{float:right}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10243a;color:white;padding:10px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s;z-index:9}.toast.show{opacity:1}.mobiletabs{display:none}
+@media(max-width:1050px){.workspace{grid-template-columns:1fr}.editor{max-height:none}.previewpanel{position:static}.paperstage{min-height:500px}.toolgrid{grid-template-columns:1fr}}
+@media(max-width:650px){.top{padding:12px;flex-wrap:wrap}.nav{order:3;margin:0;width:100%;overflow:auto}.topright{margin-left:auto}.topright .btn:not(.primary){display:none}.wrap{padding:13px}.intro{align-items:start;flex-direction:column}.workspace{display:block}.previewpanel{margin-top:14px}.editor{max-height:none}.paperstage{padding:8px}.paper{transform:scale(.48);transform-origin:top left;margin:0;width:794px;margin-bottom:-580px}.toolgrid{grid-template-columns:1fr}.two{grid-template-columns:1fr 1fr}}
+@media print{@page{size:A4;margin:0}body{background:white}.top,.intro,.editor,.toolbar,.panelhead,.toast{display:none!important}.wrap{padding:0;max-width:none}.workspace{display:block}.previewpanel{padding:0;border:0;box-shadow:none}.paperstage{padding:0;background:white;overflow:visible}.paper{transform:none!important;box-shadow:none;margin:0;width:210mm;min-height:297mm;padding:15mm 16mm}.paper.modern{padding-top:13mm}}
+
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--panel:#17212c;--ink:#e6edf4;--muted:#93a3b4;--line:#2a3745;--soft:#1b2a3a}
+.field input,.field textarea,.field select,.toolbar select,.toolcard textarea{background:#101922;color:var(--ink);border-color:#2f3d4c}
+.item,.result,.add{background:#131d28;border-color:var(--line);color:var(--ink)}.btn{background:#1d2a38;color:var(--ink);border-color:#324354}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.paperstage{background:#0c1218}.field,.hint,.notice{color:var(--muted)}.chip{background:#12351f;color:#86efac}.chip.miss{background:#3b1a1a;color:#fca5a5}.badge{background:#12351f;color:#86efac}.meter{background:#2a3745}}
+.mtabs{display:none}
+@media(max-width:1050px){.mtabs{display:flex;gap:0;margin-bottom:12px;border:1px solid var(--line);border-radius:9px;overflow:hidden}.mtabs button{flex:1;border:0;background:var(--panel);color:var(--muted);padding:9px;font-weight:650}.mtabs button.on{background:var(--navy);color:#fff}.workspace.show-edit .previewpanel{display:none}.workspace.show-prev .editor{display:none}.previewpanel{position:static}}
+@media print{.mtabs{display:none!important}.paper{zoom:1!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Resume<span>Craft</span></div>
+  <nav class="nav"><button class="active" data-view="builder">Resume Builder</button><button data-view="ats">ATS Checker</button><button data-view="summary">Summary Helper</button></nav>
+  <div class="topright"><button class="btn dark" id="save">Save</button><button class="btn primary" id="download">Download PDF</button></div>
+</header>
+<div class="wrap">
+  <section class="intro"><div><h1 id="pageTitle">Build a resume that gets noticed.</h1><p id="pageSub">Create a clean, ATS-conscious resume and tailor it to the role you want.</p></div><span class="badge">Free career toolkit</span></section>
+  <section class="toolview active" id="builder">
+    <div class="mtabs"><button class="on" data-mt="edit">Edit</button><button data-mt="prev">Preview</button></div>
+    <div class="workspace show-edit">
+      <div class="panel editor">
+        <div class="panelhead"><h2>Resume details</h2><span class="hint">Autosaves in this browser</span></div>
+        <details open><summary>Personal information</summary>
+          <label class="field">Full name<input data-path="person.name" placeholder="e.g. Rajalakshmi"></label>
+          <label class="field">Target job title<input data-path="person.title" placeholder="e.g. Junior Data Analyst"></label>
+          <div class="two"><label class="field">Email<input data-path="person.email" type="email" placeholder="name@email.com"></label><label class="field">Phone<input data-path="person.phone" placeholder="+91 ..."></label></div>
+          <div class="two"><label class="field">Location<input data-path="person.location" placeholder="Bengaluru, India"></label><label class="field">LinkedIn<input data-path="person.linkedin" placeholder="linkedin.com/in/..."></label></div>
+          <label class="field">GitHub / Portfolio<input data-path="person.portfolio" placeholder="github.com/..."></label>
+        </details>
+        <details open><summary>Professional summary</summary><label class="field">About you<textarea data-path="summary" rows="4" placeholder="Write 2–4 lines relevant to your target role."></textarea></label><button class="btn small" id="useSummary">Open summary helper</button></details>
+        <details open><summary>Technical skills</summary><label class="field">Skills (separate with commas)<textarea data-path="skills" placeholder="Python, SQL, Excel, Pandas, NumPy, Power BI..."></textarea></label><div class="hint">Keep skills truthful and relevant to the job description.</div></details>
+        <details open><summary>Work experience</summary><div id="experienceList"></div><button class="add" data-add="experience">＋ Add experience</button></details>
+        <details><summary>Education & training</summary><div id="educationList"></div><button class="add" data-add="education">＋ Add education</button></details>
+        <details><summary>Projects</summary><div id="projectsList"></div><button class="add" data-add="projects">＋ Add project</button></details>
+        <details><summary>Certifications</summary><div id="certificationsList"></div><button class="add" data-add="certifications">＋ Add certification</button></details>
+        <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="reset">Reset sample</button><button class="btn primary" id="checkFromBuilder">Check ATS match</button></div>
+      </div>
+      <div class="panel previewpanel">
+        <div class="panelhead"><h2>Live preview</h2><span class="hint">A4 · Print-ready layout</span></div>
+        <div class="toolbar"><label>Template</label><select id="template"><option value="classic">Professional</option><option value="minimal">Minimal ATS</option><option value="modern">Modern</option><option value="data">Data / Technical</option></select><label>Accent</label><select id="accent"><option value="#0f766e">Teal</option><option value="#1d4ed8">Blue</option><option value="#7c3aed">Violet</option><option value="#9f1239">Burgundy</option><option value="#334155">Slate</option></select><label>Font</label><select id="font"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option></select></div>
+        <div class="paperstage"><article class="paper" id="paper"></article></div>
+      </div>
+    </div>
+  </section>
+  <section class="toolview" id="ats">
+    <div class="toolgrid">
+      <div class="panel toolcard"><h2>Job description</h2><p>Paste the job description to compare its keywords with your resume.</p><textarea id="jd" placeholder="Paste the full job description here..."></textarea><button class="btn primary" id="runATS" style="margin-top:10px">Analyse resume match</button><div class="notice">Your text is analysed in this browser. The result is an indicative keyword match, not a prediction of an employer's ATS decision.</div></div>
+      <div class="panel toolcard"><h2>Match report</h2><p>See matched skills and terms to consider adding when accurate.</p><div id="atsResult" class="result"><span class="hint">Paste a job description and run the analysis to see your report.</span></div></div>
+    </div>
+  </section>
+  <section class="toolview" id="summary">
+    <div class="toolgrid">
+      <div class="panel toolcard"><h2>Professional summary helper</h2><p>Build a role-focused summary from details you provide. Review and edit it before using.</p>
+        <label class="field">Target role<input id="sumRole" placeholder="e.g. Data Analyst"></label>
+        <label class="field">Experience / background<textarea id="sumBackground" placeholder="e.g. Data Science course completed; previous process executive experience..."></textarea></label>
+        <label class="field">Relevant skills<textarea id="sumSkills" placeholder="e.g. Python, SQL, Excel, Pandas..."></textarea></label>
+        <label class="field">Projects or strengths<textarea id="sumProjects" placeholder="e.g. Exploratory data analysis project, attention to detail..."></textarea></label>
+        <button class="btn primary" id="generateSummary" style="margin-top:12px">Generate summary draft</button>
+      </div>
+      <div class="panel toolcard"><h2>Your summary draft</h2><p>This helper uses a local template, not an external AI service.</p><div id="summaryOutput" class="result">Your draft will appear here.</div><button class="btn primary" id="applySummary" style="margin-top:10px" disabled>Use in my resume</button></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// Address of the Python (Flask) backend. Change this to your Render link once it is online.
+const BACKEND_URL='http://127.0.0.1:5000';
+const KEY='resumecraft.v2';
+const sample={
+ person:{name:'Your Name',title:'Junior Data Analyst',email:'your.email@example.com',phone:'+91 00000 00000',location:'Bengaluru, India',linkedin:'linkedin.com/in/yourprofile',portfolio:'github.com/yourprofile'},
+ summary:'Data Science graduate with foundational knowledge of Python, SQL and data analysis. Interested in using data cleaning, exploratory analysis and visualisation to support informed business decisions. Brings professional experience in process operations, accuracy and meeting service-level expectations.',
+ skills:'Python, SQL, Microsoft Excel, Pandas, NumPy, Statistics, Data Cleaning, Exploratory Data Analysis, Data Visualization',
+ experience:[{role:'Process Executive',company:'Company Name',dates:'2024 – 2026',location:'India',details:'Processed and reviewed business documents while maintaining accuracy and following defined SOPs.\nManaged assigned work within service-level expectations and escalated non-standard cases appropriately.'}],
+ education:[{degree:'Data Science Course',school:'Training Institute',dates:'2026',detail:'Completed training in Python, SQL, Excel and data analysis.'},{degree:'Bachelor’s Degree',school:'College Name',dates:'Year – Year',detail:'Add your qualification and score.'}],
+ projects:[{name:'Data Analysis Project',tools:'Python · Pandas · NumPy',link:'',details:'Cleaned and explored a dataset, identified trends and presented findings using charts.'}],
+ certifications:[]
+};
+let data=load();
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY));return saved?merge(sample,saved):structuredClone(sample)}catch(e){return structuredClone(sample)}}
+function merge(base,src){const out=structuredClone(base);for(const k in src){if(src[k]&&typeof src[k]==='object'&&!Array.isArray(src[k]))out[k]={...out[k],...src[k]};else out[k]=src[k]}return out}
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));toast('Resume saved in this browser.')}catch(e){toast('Could not save. Browser storage may be full.')}}
+function getPath(path){return path.split('.').reduce((o,k)=>o?.[k],data)}
+function setPath(path,val){const a=path.split('.');let o=data;while(a.length>1)o=o[a.shift()];o[a[0]]=val}
+function field(path,label,value,area=false,placeholder=''){return `<label class="field">${label}${area?`<textarea data-path="${path}" placeholder="${placeholder}">${esc(value)}</textarea>`:`<input data-path="${path}" value="${esc(value)}" placeholder="${placeholder}">`}</label>`}
+const configs={experience:{title:'Experience',fields:[['role','Job title'],['company','Company'],['dates','Dates'],['location','Location'],['details','Achievements (one per line)',true]]},education:{title:'Education',fields:[['degree','Degree / course'],['school','Institution'],['dates','Dates'],['detail','Grade / details']]},projects:{title:'Projects',fields:[['name','Project name'],['tools','Tools / technologies'],['link','Project link'],['details','What you did (one per line)',true]]},certifications:{title:'Certifications',fields:[['name','Certification'],['issuer','Issuing organisation'],['date','Date'],['link','Credential link']]}};
+function renderLists(){for(const [key,c] of Object.entries(configs)){const root=$('#'+key+'List');root.innerHTML=data[key].map((it,i)=>`<div class="item"><div class="itemtop"><span>${c.title} ${i+1}</span><button class="remove" data-remove="${key}.${i}">Remove</button></div>${c.fields.map(([f,l,a])=>field(`${key}.${i}.${f}`,l,it[f],!!a)).join('')}</div>`).join('')}}
+function renderForm(){document.querySelectorAll('[data-path]').forEach(el=>{const v=getPath(el.dataset.path);if(v!==undefined)el.value=v});renderLists()}
+function bullets(text){const lines=String(text||'').split('\n').map(x=>x.trim()).filter(Boolean);return lines.length?'<ul>'+lines.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}
+function section(title,body){return body?`<section><h2>${title}</h2>${body}</section>`:''}
+function entry(a,b,c,d){return `<div class="entry"><div class="entryhead"><span>${esc(a||'')}</span><span>${esc(b||'')}</span></div>${c?`<div class="org">${esc(c)}</div>`:''}${d||''}</div>`}
+function renderPreview(){const p=data.person;const paper=$('#paper');paper.className='paper '+$('#template').value;paper.style.setProperty('--accent',$('#accent').value);paper.style.fontFamily=$('#font').value;
+const contacts=[p.email,p.phone,p.location,p.linkedin,p.portfolio].filter(Boolean).map(esc).join('<span>•</span>');
+paper.innerHTML=`<header><h1>${esc(p.name)}</h1><div class="headline">${esc(p.title)}</div><div class="contact">${contacts}</div></header>`+
+section('Professional Summary',data.summary?`<p>${esc(data.summary)}</p>`:'')+
+section('Technical Skills',data.skills?`<p class="skillsline">${esc(data.skills)}</p>`:'')+
+section('Experience',data.experience.map(x=>entry(x.role,x.dates,x.company+(x.location?' · '+x.location:''),bullets(x.details))).join(''))+
+section('Projects',data.projects.map(x=>entry(x.name,x.tools,x.link,bullets(x.details))).join(''))+
+section('Education',data.education.map(x=>entry(x.degree,x.dates,x.school,x.detail?`<p>${esc(x.detail)}</p>`:'')).join(''))+
+section('Certifications',data.certifications.map(x=>entry(x.name,x.date,x.issuer,x.link?`<p>${esc(x.link)}</p>`:'')).join(''));
+}
+function update(){renderPreview();try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+document.addEventListener('input',e=>{if(e.target.dataset.path){setPath(e.target.dataset.path,e.target.value);renderPreview();try{localStorage.setItem(KEY,JSON.stringify(data))}catch(err){}}});
+document.addEventListener('click',e=>{const add=e.target.closest('[data-add]');if(add){const k=add.dataset.add;data[k].push({});renderLists();update();return}const rm=e.target.closest('[data-remove]');if(rm){const [k,i]=rm.dataset.remove.split('.');data[k].splice(+i,1);renderLists();update()}});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+function switchView(v){document.querySelectorAll('.toolview').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));const titles={builder:['Build a resume that gets noticed.','Create a clean, ATS-conscious resume and tailor it to the role you want.'],ats:['Check your resume against a job description.','Find important keywords that are present or missing from your current resume.'],summary:['Write a stronger professional summary.','Create a clear, role-focused introduction using your real experience and skills.']};$('#pageTitle').textContent=titles[v][0];$('#pageSub').textContent=titles[v][1]}
+$('#save').onclick=save;$('#download').onclick=()=>window.print();$('#template').onchange=renderPreview;$('#accent').onchange=renderPreview;$('#font').onchange=renderPreview;
+$('#reset').onclick=()=>{if(confirm('Reset the resume to the sample content? Your current edits will be replaced.')){data=structuredClone(sample);renderForm();update();toast('Sample resume restored.')}};
+$('#checkFromBuilder').onclick=()=>switchView('ats');$('#useSummary').onclick=()=>switchView('summary');
+$('#runATS').onclick=async()=>{
+const jd=$('#jd').value.toLowerCase();if(!jd.trim()){toast('Paste a job description first.');return}
+const PHRASES=['power bi','machine learning','data analysis','data analytics','data visualization','data visualisation','data cleaning','data science','deep learning','problem solving','project management','communication skills','microsoft excel','advanced excel','statistical analysis','exploratory data analysis','natural language processing'];
+const norm=t=>{t=t.toLowerCase();PHRASES.forEach(p=>{t=t.split(p).join(p.replace(/ /g,'-'))});return t};
+const tok=t=>(norm(t).match(/[a-z][a-z0-9+#.\-]*/g)||[]).map(w=>w.replace(/[.\-]+$/,'')).filter(w=>w.length>2||['bi','ml','ai','r','c'].includes(w));
+const resumeSet=new Set(tok(JSON.stringify(data).replace(/\\n/g,' ')));
+const stop=new Set('about above after again against also among and any are because been being below between both but can candidate candidates company could description different each experience from have help including into job jobs knowledge looking more most must need needed other our role should skills skill such than that their them there these they this those through using various very want well what when where which while will with work working years your required requirements strong ability good able team data plus'.split(' '));
+const freq={};tok(jd).forEach(w=>{if(!stop.has(w))freq[w]=(freq[w]||0)+1});
+const terms=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,24).map(x=>x[0]);
+const show=w=>w.replace(/-/g,' ');
+let matched=terms.filter(w=>resumeSet.has(w)||resumeSet.has(w.replace(/s$/,'')));let missing=terms.filter(w=>!matched.includes(w));let score=terms.length?Math.round(matched.length/terms.length*100):0;
+let engine='Browser (JavaScript)';
+try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);
+const flat=o=>typeof o==='object'&&o?Object.values(o).map(flat).join(' '):String(o||'');
+const res=await fetch(BACKEND_URL+'/ats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jd:$('#jd').value,resume:flat(data)}),signal:ctl.signal});clearTimeout(t);
+if(res.ok){const r=await res.json();matched=r.matched;missing=r.missing;score=r.score;engine='Python server (Flask)'}}catch(e){toast('Python server not reachable. Used the browser checker instead.')}
+$('#atsResult').innerHTML=`<div class="score">${score}%</div><b>Keyword coverage estimate</b><div class="meter"><span style="width:${score}%"></span></div><p class="hint">${matched.length} of ${terms.length} priority terms found in your resume text.</p><b>Found in your resume</b><div class="chips">${matched.map(x=>`<span class="chip">${esc(show(x))}</span>`).join('')||'<span class="hint">No matching terms found yet.</span>'}</div><b>Consider adding if accurate</b><div class="chips">${missing.map(x=>`<span class="chip miss">${esc(show(x))}</span>`).join('')||'<span class="hint">No missing terms in this sample.</span>'}</div><p class="hint">Analysed by: ${engine}</p><p class="notice">This is a simple keyword comparison, not a real ATS scan. Add only skills and experience you genuinely have. Use exact phrases from the job description where they truthfully describe your background.</p>`;
+};
+let generated='';
+$('#generateSummary').onclick=()=>{const role=$('#sumRole').value.trim()||'professional';const bg=$('#sumBackground').value.trim();const skills=$('#sumSkills').value.trim();const projects=$('#sumProjects').value.trim();if(!bg&&!skills&&!projects){toast('Add at least one detail about your background.');return}
+generated=`${bg?bg.replace(/[.]+$/,'')+'. ':''}${skills?'Skilled in '+skills.replace(/[.]+$/,'')+'. ':''}${projects?'Has worked on / brings experience in '+projects.replace(/[.]+$/,'')+'. ':''}Seeking to contribute as a ${role} through analytical thinking, continuous learning and a focus on reliable results.`.replace(/\s+/g,' ').trim();
+$('#summaryOutput').textContent=generated;$('#applySummary').disabled=false};
+$('#applySummary').onclick=()=>{data.summary=generated;renderForm();update();switchView('builder');toast('Summary added to your resume.')};
+renderForm();renderPreview();
+function fitPaper(){const st=document.querySelector('.paperstage');if(!st)return;const w=st.clientWidth-40;$('#paper').style.zoom=w>0?Math.min(1,w/794):1}
+document.querySelectorAll('[data-mt]').forEach(b=>b.addEventListener('click',()=>{const ws=document.querySelector('.workspace');ws.classList.toggle('show-edit',b.dataset.mt==='edit');ws.classList.toggle('show-prev',b.dataset.mt==='prev');document.querySelectorAll('[data-mt]').forEach(x=>x.classList.toggle('on',x===b));fitPaper()}));
+window.addEventListener('resize',fitPaper);
+const _rp=renderPreview;renderPreview=function(){_rp();fitPaper()};
+fitPaper();
+</script>
+</body>
+</html>
